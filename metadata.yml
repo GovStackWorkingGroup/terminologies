@@ -1,0 +1,11 @@
+---
+name: Crafting GovStack Terminologies
+description: GovStack Core Specification on writing quality terminologies for specifications.
+url: https://specs.govstack.global/terminologies
+repository: https://github.com/govStackWorkingGroup/terminologies
+publication_id: govstack:core:terminologies
+working_group: govstack:team:technical-committee
+versions:
+  - version: 1.0-draft
+    url_suffix: /terminologies/1.0-draft
+    latest: true

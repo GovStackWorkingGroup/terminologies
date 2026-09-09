@@ -1,0 +1,18 @@
+---
+toc:
+  - introduction:
+    - overview.md
+    - scope.md
+    - references.md
+    - terminology.md
+  - chapters:
+    - what_goes_in_a_terminology.md
+    - process_of_crafting_terminologies.md
+    - governance_of_terminologies.md
+    - structure_of_an_entry.md
+    - disambiguation_and_ordering.md
+    - requirements.md
+  - resources:
+    - skills.md
+    - template.md
+    - template.yml
