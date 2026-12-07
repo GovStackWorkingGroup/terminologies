@@ -1,5 +1,8 @@
 ---
 title: Structure of a Term entry
+status:
+  content: reducing
+  form: not started
 ---
 
 The previous sections decide **which** concepts get an entry. This section fixes **what an entry looks like** once it has been selected.
@@ -235,6 +238,23 @@ These three data categories carry everything that is true about the concept but 
 - carrying non-delimiting characteristics or optional parts commonly associated with the concept (_ISO 704_, 6.4.2);
 - pointing the reader at the clause of the specification where the concept is used, since the definition itself may not reference other parts of the document.
 
+**A note to entry is not a continuation of the definition.** A note clarifies: it tells the concept apart from one it could be confused with, advises against a synonym, records a choice of term, or says how an adapted definition differs from its source. It does not supply part of what the definition needs to be understood. Where a definition cannot be read without a sentence that follows it, that sentence is part of the definition: rewrite the definition so that it holds the delimiting characteristic, rather than moving the sentence into a note. Two GovStack examples of notes used well:
+
+```
+extension
+a named set of one or more functionalities of a GovStack specification that a software
+solution may claim in addition to the core
+
+Note 1 to entry: Not to be confused with `extends`, by which one specification inherits another.
+```
+
+```
+software
+set of instructions or commands that tells a computer how to perform a specific task
+
+Note 1 to entry: Avoid stand-alone usage of ambiguous synonyms like: "solution"; "candidate"; "system".
+```
+
 **GovStack adaptation — no provisions in notes to entry.** _ISO 10241-1_ A.2.26 permits a note to entry to carry a requirement, a recommendation or a permission. GovStack does not. A provision that appears only in a note to entry has no requirement identifier and no classifier line, so it is invisible to the compliance tooling that reads them (`crafting_requirements.md` §4.3), and it cannot be tested. Notes to entry in GovStack publications SHALL be descriptive; any obligation the note is carrying SHALL be restated as a numbered requirement in the appropriate section, and the note may then cross-reference it.
 
 ### Source indication, adoption and modification
@@ -305,29 +325,38 @@ Cross-referencing is where inconsistencies surface, so _ISO 10241-1_ 6.9.3.2 ask
 
 ### Machine-readable form
 
-GovStack maintains terminology as data (`terminology.yml`) as well as prose, and the data categories of 7.1 map onto it directly. Working Groups SHOULD record entries in the following shape, from which the presentation of 7.2 is generated:
+GovStack maintains terminology as data (`terminology.yml`) as well as prose, and the GovStack compiler reads that file in every publication. Every GovStack publication, the Building Block template included, SHALL record its entries in the following shape, from which the presentation of 7.2 is generated:
 
 ```yaml
-- id: "3.7"
-  preferred: container
-  admitted: [credential container]
-  deprecated: []
-  subject_field: wallet
-  definition: >-
-    technical medium or environment in which verifiable credentials (3.4) are
-    stored, managed and accessed by the holder (3.2)
-  examples:
-    - A secure element on a mobile device, an operating-system keystore, or a
-      server-side vault operated on behalf of the holder.
-  notes:
-    - A container is not itself a Building Block; it is the storage substrate a
-      Wallet implementation relies on.
-  source:
-    ref: GovStack Common Terminology 2.1
-    correspondence: modified
-    modification: >-
-      "securely" deleted, because the security properties are stated as
-      requirements rather than as characteristics of the concept
+terms:
+  - term: container
+    abbreviation:
+    definition: >-
+      technical medium or environment in which verifiable credentials (3.4) are
+      stored, managed and accessed by the holder (3.2)
+    urn:
+    origin: adapted
+    source: GovStack Common Terminology 2.1
+    notes:
+      - >-
+        Adapted from the source by deleting "securely", because the security properties
+        are stated as requirements rather than as characteristics of the concept.
+    related: [verifiable credential, holder]
 ```
 
-Keeping the entries as data is what makes the checks in 7.10 enforceable mechanically rather than by review: the absence of a final full stop, the absence of RFC 2119 keywords in a definition, the presence of a subject field wherever a preferred term appears in two entries, and the presence of a `modification` wherever `correspondence` is `modified`, are all decidable from this structure.
+| Field | Data category (7.1) | Required |
+|---|---|---|
+| `term` | 2, preferred term | Yes |
+| `abbreviation` | 2 or 3, the abbreviated form of the term | No |
+| `definition` | 7, definition | Yes |
+| `urn` | Identifier of the concept across GovStack | Yes, and left empty until the form of term identifiers is defined |
+| `origin` | 11, the degree of correspondence (7.8.1): `adopted` (Identical), `adapted` (Modified) or `govstack` (written by GovStack) | No; omitted, it is `govstack` |
+| `source` | 11, source indication: the identifier of a GovStack publication, such as `govstack:spec`, or a citation of another document | No; yes if `origin` is `adopted` or `adapted` |
+| `notes` | 10, notes to entry, in order. Where `origin` is `adapted`, one note says how the definition was modified | No |
+| `related` | Cross-references (7.9) to other terms of the same file | No |
+
+The entry number (1), admitted and deprecated terms (3, 4), the subject field (6), non-verbal representations (8) and examples (9) have no field yet. Until they do, an entry that needs them carries them in prose in the publication, and the entry number follows the position of the entry in the file.
+
+Earlier GovStack publications wrote each entry as `entry:` with `designation`, `description`, `designated_at` and `urn`. Those fields become `term`, `definition`, `source` and `urn`.
+
+Keeping the entries as data is what makes the checks in 7.10 enforceable mechanically rather than by review: the absence of a final full stop, the absence of RFC 2119 keywords in a definition, and the presence of a `source` and a note wherever `origin` is `adapted`, are all decidable from this structure.
