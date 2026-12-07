@@ -7,11 +7,11 @@ toc:
     - terminology.md
   - chapters:
     - what_goes_in_a_terminology.md
-    - process_of_crafting_terminologies.md
+    - process_for_crafting_terminologies.md
     - governance_of_terminologies.md
-    - structure_of_an_entry.md
-    - disambiguation_and_ordering.md
-    - requirements.md
+    - structure_of_a_term_entry.md
+    - disambiguation_and_ordering_techniques.md
+    - requirements.yml
   - resources:
     - skills.md
     - template.md

@@ -1,8 +1,8 @@
 ---
-title: Disimbiguation and ordering techniques for the terminology section
+title: Disambiguation and ordering techniques for the terminology section
 ---
 
-Provide the base concepts, disimbiguation and ordering techniques that aid in crafting quality terminologies.
+Provide the base concepts, disambiguation and ordering techniques that aid in crafting quality terminologies.
 
 > 6. In an independent terminology standard, the concepts defined shall be restricted to the field corresponding to the scope of the document. In other documents, only such concepts shall be defined as are used in those documents, apart from any additional concepts and their terms that may be deemed necessary for the understanding of these definitions.
 

@@ -15,4 +15,4 @@ This document has the following sections and objectives:
 2. Propose a process for developing the Terminology section that also serves as a scaffold for scoping a specification
 3. Outline a governance process for GovStack shared terminologies
 4. Provides a template for formatting terminology entries
-5. Provide the base concepts, disimbiguation and ordering techniques that aid in crafting quality terminologies.
+5. Provide the base concepts, disambiguation and ordering techniques that aid in crafting quality terminologies.
